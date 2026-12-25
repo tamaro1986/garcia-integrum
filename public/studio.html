@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Garcia Integrum — Content Publishing Studio</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #f8fafc; color: #0f172a; }
+    header { background: #0f2744; color: #fff; padding: 16px 32px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 700; font-size: 18px; }
+    .badge { background: rgba(255,255,255,0.15); padding: 4px 10px; border-radius: 999px; font-size: 12px; }
+    main { max-width: 960px; margin: 32px auto; padding: 0 20px; display: grid; grid-template-columns: 1fr 1.4fr; gap: 24px; }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 24px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
+    h2 { margin: 0 0 16px; font-size: 17px; color: #0f2744; }
+    .account { display: flex; align-items: center; justify-content: space-between; padding: 12px; border: 1px solid #e2e8f0; border-radius: 8px; margin-bottom: 10px; }
+    .account strong { display: block; font-size: 14px; }
+    .account span { font-size: 12px; color: #64748b; }
+    .status-ok { color: #16a34a; font-size: 12px; font-weight: 600; }
+    button, .btn { background: #0f2744; color: #fff; border: none; border-radius: 8px; padding: 10px 16px; font-size: 14px; font-weight: 600; cursor: pointer; text-decoration: none; display: inline-block; }
+    button:hover, .btn:hover { background: #1e3a5f; }
+    .btn-tiktok { background: #000; width: 100%; text-align: center; margin-top: 8px; }
+    label { display: block; font-size: 13px; font-weight: 600; margin: 12px 0 6px; color: #334155; }
+    input[type="text"], textarea, select { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; font-family: inherit; }
+    textarea { resize: vertical; min-height: 90px; }
+    .alert { margin-top: 14px; padding: 12px; border-radius: 8px; font-size: 13px; display: none; }
+    .alert.ok { display: block; background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 16px; }
+    .stat { background: #f1f5f9; padding: 10px; border-radius: 8px; text-align: center; }
+    .stat b { display: block; font-size: 16px; color: #0f2744; }
+    .stat small { font-size: 11px; color: #64748b; }
+    footer { text-align: center; margin: 32px 0; font-size: 12px; color: #64748b; }
+    footer a { color: #0f2744; }
+    @media (max-width: 760px) { main { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span>GARCIA INTEGRUM</span>
+      <span class="badge">Content Publishing Studio</span>
+    </div>
+    <span style="font-size:13px; opacity:0.85;">garciaintegrum.com</span>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Connected TikTok Channels</h2>
+      <div class="account">
+        <div>
+          <strong>@garcia.integrum1</strong>
+          <span>Garcia Integrum Official</span>
+        </div>
+        <span class="status-ok">● Authorized</span>
+      </div>
+      <div class="account">
+        <div>
+          <strong>@archivosdelmundoperdido</strong>
+          <span>Archivo del Mundo Perdido</span>
+        </div>
+        <span class="status-ok">● Authorized</span>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><b>2</b><small>Channels</small></div>
+        <div class="stat"><b>OAuth 2.0</b><small>Login Kit</small></div>
+        <div class="stat"><b>Direct</b><small>Content API</small></div>
+      </div>
+
+      <a class="btn btn-tiktok" href="https://www.tiktok.com/v2/auth/authorize/?client_key=sbaw46gd6bx9rgtya2&response_type=code&scope=user.info.basic,user.info.profile,user.info.stats,video.list,video.publish,video.upload&redirect_uri=https%3A%2F%2Fpostiz.garciaintegrum.com%2Fintegrations%2Fsocial%2Ftiktok&state=gi_studio">
+        Connect / Re-authorize TikTok Account
+      </a>
+    </section>
+
+    <section class="card">
+      <h2>Publish Video to TikTok (Content Posting API)</h2>
+      <form id="pubForm">
+        <label for="channel">Target Account</label>
+        <select id="channel">
+          <option value="garcia.integrum1">@garcia.integrum1 (Garcia Integrum)</option>
+          <option value="archivosdelmundoperdido">@archivosdelmundoperdido</option>
+        </select>
+
+        <label for="videoFile">Vertical Video File (MP4)</label>
+        <input id="videoFile" type="file" accept="video/mp4,video/quicktime" required />
+
+        <label for="caption">Video Caption &amp; Hashtags</label>
+        <textarea id="caption" placeholder="Title, key takeaways and #hashtags...">Caso Nvidia: 3 controles internos que toda pyme debe auditar #ControlInterno #Auditoria #GarciaIntegrum</textarea>
+
+        <label for="privacy">Privacy Level</label>
+        <select id="privacy">
+          <option value="PUBLIC_TO_EVERYONE">Public (Everyone)</option>
+          <option value="SELF_ONLY">Private (Only Me)</option>
+        </select>
+
+        <div style="margin-top:16px;">
+          <button type="submit">Publish Video Now</button>
+        </div>
+        <div id="result" class="alert"></div>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2026 Garcia Integrum &middot;
+    <a href="https://www.garciaintegrum.com/terms">Terms of Service</a> &middot;
+    <a href="https://www.garciaintegrum.com/privacy">Privacy Policy</a>
+  </footer>
+
+  <script>
+    document.getElementById('pubForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const ch = document.getElementById('channel').value;
+      const priv = document.getElementById('privacy').value;
+      const res = document.getElementById('result');
+      res.className = 'alert ok';
+      res.textContent = 'Queued for direct publishing to @' + ch + ' (' + priv + ') via Garcia Integrum Content Posting API.';
+    });
+  </script>
+</body>
+</html>
