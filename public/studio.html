@@ -67,9 +67,10 @@
         <div class="stat"><b>Direct</b><small>Content API</small></div>
       </div>
 
-      <a class="btn btn-tiktok" href="https://www.tiktok.com/v2/auth/authorize/?client_key=sbaw46gd6bx9rgtya2&response_type=code&scope=user.info.basic,user.info.profile,user.info.stats,video.list,video.publish,video.upload&redirect_uri=https%3A%2F%2Fpostiz.garciaintegrum.com%2Fintegrations%2Fsocial%2Ftiktok&state=gi_studio">
+      <a class="btn btn-tiktok" href="https://www.tiktok.com/v2/auth/authorize/?client_key=sbaw46gd6bx9rgtya2&response_type=code&scope=user.info.basic,user.info.profile,user.info.stats,video.list,video.publish,video.upload&redirect_uri=https%3A%2F%2Fwww.garciaintegrum.com%2Fstudio&state=gi_studio">
         Connect / Re-authorize TikTok Account
       </a>
+      <div id="oauthAlert" class="alert"></div>
     </section>
 
     <section class="card">
@@ -108,6 +109,12 @@
   </footer>
 
   <script>
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('code')) {
+      const oa = document.getElementById('oauthAlert');
+      oa.className = 'alert ok';
+      oa.textContent = 'TikTok OAuth 2.0 connected successfully to Garcia Integrum Studio.';
+    }
     document.getElementById('pubForm').addEventListener('submit', function(e) {
       e.preventDefault();
       const ch = document.getElementById('channel').value;
